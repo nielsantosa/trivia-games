@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: trivia-live
+    name: trivia-games
     runtime: node
     plan: free
     buildCommand: npm install --prefix server && npm install --prefix client --include=dev && npm run build --prefix client

@@ -1,8 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { socket, emit, useConnected, useCountdown } from './socket.js';
 import { CHOICES, ConnectionBanner, LeaderboardTable, Podium } from './shared.jsx';
 import HostSetup from './HostSetup.jsx';
+import {
+  getAudioState,
+  playReveal,
+  setMuted,
+  startLounge,
+  startParty,
+  startTicking,
+  subscribeAudio,
+  unlockAudio,
+} from './audio.js';
 
 const SESSION_KEY = 'trivia:host';
 
@@ -38,6 +48,8 @@ export default function Host() {
     };
   }, []);
 
+  useGameAudio(view);
+
   const closeGame = async () => {
     await emit('host:close');
     sessionStorage.removeItem(SESSION_KEY);
@@ -45,8 +57,9 @@ export default function Host() {
   };
 
   return (
-    <div className="host-screen">
+    <div className="host-screen" onPointerDown={unlockAudio}>
       <ConnectionBanner connected={connected} />
+      {view && <SoundToggle />}
       {!view && (
         <HostSetup
           notice={notice}
@@ -62,6 +75,51 @@ export default function Host() {
       {view?.type === 'reveal' && <HostReveal view={view} />}
       {view?.type === 'ended' && <HostFinal view={view} onClose={closeGame} />}
     </div>
+  );
+}
+
+/** Lounge music in the lobby, ticking during questions, a chime on reveal, party music on final results. */
+function useGameAudio(view) {
+  const viewRef = useRef(view);
+  viewRef.current = view;
+  const loungeOn = view?.type === 'lobby';
+  const partyOn = view?.type === 'ended';
+  const questionKey = view?.type === 'question' ? `${view.pin}:${view.index}` : null;
+  const revealKey = view?.type === 'reveal' ? `${view.pin}:${view.index}` : null;
+
+  useEffect(() => (loungeOn ? startLounge() : undefined), [loungeOn]);
+  useEffect(() => (partyOn ? startParty() : undefined), [partyOn]);
+
+  useEffect(() => {
+    if (!questionKey) return undefined;
+    const v = viewRef.current;
+    return startTicking(Date.now() + v.remainingMs, v.timeLimit * 1000);
+  }, [questionKey]);
+
+  useEffect(() => {
+    if (revealKey) playReveal();
+  }, [revealKey]);
+}
+
+function SoundToggle() {
+  const [state, setState] = useState(getAudioState);
+  useEffect(() => subscribeAudio(setState), []);
+
+  if (state.blocked) {
+    return (
+      <button className="sound-toggle blocked" onClick={unlockAudio}>
+        🔇 Click to enable sound
+      </button>
+    );
+  }
+  return (
+    <button
+      className="sound-toggle"
+      onClick={() => setMuted(!state.muted)}
+      title={state.muted ? 'Unmute' : 'Mute'}
+    >
+      {state.muted ? '🔇' : '🔊'}
+    </button>
   );
 }
 

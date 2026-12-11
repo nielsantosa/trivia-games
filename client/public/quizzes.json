@@ -1,0 +1,24 @@
+[
+  {
+    "id": "general-knowledge",
+    "name": "General Knowledge",
+    "questions": [
+      { "question": "What is the capital of Australia?", "options": ["Sydney", "Melbourne", "Canberra", "Perth"], "answer": 2, "timeLimit": 20 },
+      { "question": "Which planet is known as the Red Planet?", "options": ["Venus", "Mars", "Jupiter", "Mercury"], "answer": 1, "timeLimit": 15 },
+      { "question": "How many sides does a hexagon have?", "options": ["5", "6", "7", "8"], "answer": 1, "timeLimit": 10 },
+      { "question": "Who painted the Mona Lisa?", "options": ["Van Gogh", "Picasso", "Michelangelo", "Leonardo da Vinci"], "answer": 3, "timeLimit": 20 },
+      { "question": "What is the chemical symbol for gold?", "options": ["Au", "Ag", "Gd", "Go"], "answer": 0, "timeLimit": 15 }
+    ]
+  },
+  {
+    "id": "science",
+    "name": "Science Basics",
+    "questions": [
+      { "question": "What gas do plants absorb from the air?", "options": ["Oxygen", "Nitrogen", "Carbon dioxide", "Helium"], "answer": 2, "timeLimit": 15 },
+      { "question": "What is H2O more commonly known as?", "options": ["Salt", "Water", "Hydrogen peroxide", "Ammonia"], "answer": 1, "timeLimit": 10 },
+      { "question": "How many bones are in the adult human body?", "options": ["186", "206", "226", "256"], "answer": 1, "timeLimit": 20 },
+      { "question": "What is the closest star to Earth?", "options": ["Sirius", "Alpha Centauri", "Polaris", "The Sun"], "answer": 3, "timeLimit": 15 },
+      { "question": "Which part of the cell contains DNA?", "options": ["Nucleus", "Ribosome", "Cell wall", "Cytoplasm"], "answer": 0, "timeLimit": 20 }
+    ]
+  }
+]
